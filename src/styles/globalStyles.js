@@ -4,7 +4,6 @@ const { width } = Dimensions.get('window');
 const BOARD_SIZE = Math.min(width * 0.85, 360);
 
 const globalStyles = StyleSheet.create({
-
   // Contenedor principal
   container: {
     flex: 1,
@@ -12,6 +11,10 @@ const globalStyles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 20,
+  },
+
+  backgroundImage: {
+    resizeMode: 'cover',
   },
 
   // Pantalla de inicio
@@ -54,10 +57,14 @@ const globalStyles = StyleSheet.create({
   // Estado del juego
   status: {
     fontSize: Math.min(width * 0.055, 22),
-    fontWeight: '600',
-    color: '#374151',
-    marginBottom: 18,
+    fontWeight: '700',
+    color: '#FFFFFF',
+    marginVertical: 15,
     textAlign: 'center',
+    backgroundColor: 'rgba(0,0,0,0.4)',
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    borderRadius: 12,
   },
 
   // Tablero
@@ -117,22 +124,20 @@ const globalStyles = StyleSheet.create({
 
   // Ganador
   winnerText: {
-    fontSize: Math.min(width * 0.065, 26),
-    fontWeight: '800',
-    color: '#059669',
-    marginBottom: 18,
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#00E676',
     textAlign: 'center',
-    letterSpacing: -0.3,
+    marginVertical: 10,
   },
 
   // Empate
   drawText: {
-    fontSize: Math.min(width * 0.065, 26),
-    fontWeight: '800',
-    color: '#D97706',
-    marginBottom: 18,
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#FFC107',
     textAlign: 'center',
-    letterSpacing: -0.3,
+    marginVertical: 10,
   },
 
   // Input
@@ -177,18 +182,40 @@ const globalStyles = StyleSheet.create({
   roundText: {
     fontSize: Math.min(width * 0.05, 20),
     fontWeight: '700',
-    color: '#111827',
+    color: '#FFFFFF',
     marginBottom: 10,
-    letterSpacing: -0.2,
+    backgroundColor: 'rgba(0,0,0,0.4)',
+    paddingHorizontal: 15,
+    paddingVertical: 6,
+    borderRadius: 10,
   },
 
   championText: {
     fontSize: Math.min(width * 0.07, 28),
     fontWeight: '800',
-    color: '#059669',
-    marginVertical: 20,
+    color: '#FFD700',
+    marginTop: 20,
     textAlign: 'center',
-    letterSpacing: -0.5,
+  },
+  championName: {
+    fontSize: 40,
+    fontWeight: 'bold',
+    color: '#FFD700',
+    textAlign: 'center',
+    marginBottom: 20,
+  },
+  headerTitle: {
+    fontSize: 34,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    textAlign: 'center',
+    marginBottom: 15,
+    textShadowColor: '#000',
+    textShadowOffset: {
+      width: 1,
+      height: 1,
+    },
+    textShadowRadius: 5,
   },
 });
 

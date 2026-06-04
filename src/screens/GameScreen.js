@@ -1,5 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import {
+  ImageBackground,
+  Text,
+  TouchableOpacity,
+} from 'react-native';
 
 import Board from '../components/Board';
 import Header from '../components/Header';
@@ -8,8 +12,14 @@ import ScoreBoard from '../components/ScoreBoard';
 import { checkWinner } from '../utils/gameLogic';
 import globalStyles from '../styles/globalStyles';
 
-export default function GameScreen({ playerX, playerO, onResetTournament }) {
-  const [board, setBoard] = useState(Array(9).fill(null));
+export default function GameScreen({
+  playerX,
+  playerO,
+  onResetTournament,
+}) {
+  const [board, setBoard] = useState(
+    Array(9).fill(null)
+  );
 
   const [isXTurn, setIsXTurn] = useState(true);
 
@@ -21,6 +31,10 @@ export default function GameScreen({ playerX, playerO, onResetTournament }) {
   const [champion, setChampion] = useState(null);
 
   const winner = checkWinner(board);
+
+  const draw =
+    !winner &&
+    board.every(cell => cell !== null);
 
   useEffect(() => {
     if (!winner) return;
@@ -51,16 +65,21 @@ export default function GameScreen({ playerX, playerO, onResetTournament }) {
   }, [winner, playerX, playerO]);
 
   const handlePress = index => {
-    if (board[index] || winner || champion) {
+    if (
+      board[index] ||
+      winner ||
+      champion
+    ) {
       return;
     }
 
     const newBoard = [...board];
 
-    newBoard[index] = isXTurn ? 'X' : 'O';
+    newBoard[index] = isXTurn
+      ? 'X'
+      : 'O';
 
     setBoard(newBoard);
-
     setIsXTurn(!isXTurn);
   };
 
@@ -86,10 +105,17 @@ export default function GameScreen({ playerX, playerO, onResetTournament }) {
   };
 
   return (
-    <View style={globalStyles.container}>
+    <ImageBackground
+      source={require('../images/fondo.png')}
+      style={globalStyles.container}
+      imageStyle={
+        globalStyles.backgroundImage
+      }>
       <Header />
 
-      <Text style={globalStyles.roundText}>Ronda {round}</Text>
+      <Text style={globalStyles.roundText}>
+        Ronda {round}
+      </Text>
 
       <ScoreBoard
         playerX={playerX}
@@ -98,28 +124,68 @@ export default function GameScreen({ playerX, playerO, onResetTournament }) {
         scoreO={scoreO}
       />
 
-      <Board board={board} onPress={handlePress} />
-
-      {winner && !champion && (
-        <TouchableOpacity style={globalStyles.button} onPress={nextRound}>
-          <Text style={globalStyles.buttonText}>Siguiente Ronda</Text>
-        </TouchableOpacity>
+      {champion ? (
+        <Text style={globalStyles.status}>
+          Ganador de la ronda:{' '}
+          {winner === 'X'
+            ? playerX
+            : playerO}
+        </Text>
+      ) : draw ? (
+        <Text style={globalStyles.status}>
+          Empate
+        </Text>
+      ) : (
+        <Text style={globalStyles.status}>
+          Turno:{' '}
+          {isXTurn
+            ? `${playerX} (X)`
+            : `${playerO} (O)`}
+        </Text>
       )}
+
+      <Board
+        board={board}
+        onPress={handlePress}
+      />
+
+      {(winner || draw) &&
+        !champion && (
+          <TouchableOpacity
+            style={globalStyles.button}
+            onPress={nextRound}>
+            <Text
+              style={
+                globalStyles.buttonText
+              }>
+              Siguiente Ronda
+            </Text>
+          </TouchableOpacity>
+        )}
 
       {champion && (
         <>
-          <Text style={globalStyles.championText}>Campeón del Torneo</Text>
-
-          <Text style={globalStyles.championName}>{champion}</Text>
+          <Text
+            style={
+              globalStyles.championName
+            }>
+            {champion}
+          </Text>
 
           <TouchableOpacity
             style={globalStyles.button}
-            onPress={resetTournament}
-          >
-            <Text style={globalStyles.buttonText}>Nuevo Torneo</Text>
+            onPress={
+              resetTournament
+            }>
+            <Text
+              style={
+                globalStyles.buttonText
+              }>
+              Nuevo Torneo
+            </Text>
           </TouchableOpacity>
         </>
       )}
-    </View>
+    </ImageBackground>
   );
 }

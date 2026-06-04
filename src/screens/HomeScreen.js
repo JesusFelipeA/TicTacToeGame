@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  View,
+  ImageBackground,
   Text,
   TextInput,
   TouchableOpacity,
@@ -30,7 +30,10 @@ export default function HomeScreen() {
   }
 
   return (
-    <View style={globalStyles.container}>
+    <ImageBackground
+      source={require('../images/fondo.png')}
+      style={globalStyles.container}
+      imageStyle={globalStyles.backgroundImage}>
       <Text style={globalStyles.title}>
         TIC TAC TOE
       </Text>
@@ -60,6 +63,6 @@ export default function HomeScreen() {
           INICIAR JUEGO
         </Text>
       </TouchableOpacity>
-    </View>
+    </ImageBackground>
   );
 }
